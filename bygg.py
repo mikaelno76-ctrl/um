@@ -33,11 +33,13 @@ if '--sida' in sys.argv:
     om = 'Smyg med en ubåt under språngskikten vid Gotland, eller led en hel styrka i skärgården. Svenskt marinspel i 3D, direkt i webbläsaren.'
     # Den som skannar QR-koden i taxin ska hamna i det korta spelet (repot ua), om det ligger på plats.
     # Finns det inte där visas det här spelet som vanligt. Med ?lang sist i adressen visas alltid det här spelet.
+    # Frågan och hoppet går till exakt samma adress, med klockslaget sist. Annars kan frågan få ett färskt ja
+    # medan hoppet får ett gammalt "finns inte" som telefonen eller GitHub minns i tio minuter.
     vidare = '''<script>
 (function(){try{
   if(/[?&]lang\\b/.test(location.search)||window.top!==window||!/^https?:$/.test(location.protocol))return;
-  var x=new XMLHttpRequest();x.open('HEAD','/ua/?'+Date.now(),false);x.send();
-  if(x.status>=200&&x.status<300)location.replace('/ua/');
+  var dit='/ua/?'+Date.now(),x=new XMLHttpRequest();x.open('HEAD',dit,false);x.send();
+  if(x.status>=200&&x.status<300)location.replace(dit);
 }catch(e){}})();
 </script>
 '''
