@@ -10,8 +10,10 @@ const TUM = (() => {
 
   /* Måtten. Allt som ska träffas med en tumme är minst 48 bildpunkter åt båda hållen. */
   T.mat = () => {
-    const W = innerWidth, H = innerHeight, port = W / H < 1.05, B = document.body, c = (v, a, b) => Math.max(a, Math.min(b, v)); T.pa = finger || (port && W < 700); T.f = T.pa ? 15.5 : 0; B.classList.toggle('tum', T.pa); B.classList.toggle('vanster', T.pa && T.vanster); B.classList.toggle('lag', T.pa && !port); if (!T.pa) return;
-    const m = T.m = port ? { zon: c(H * .215, 160, 192), fh: H < 700 ? 50 : 56, inst: c(H * .172, 100, 164), kort: c(H * .205, 134, 186), c1: W < 380 ? 82 : 90, c2: W < 380 ? 102 : 112 } : { zon: c(H * .46, 150, 184), fh: 50, inst: c(H * .29, 92, 150), kort: c(H * .4, 128, 200), c1: 80, c2: 102 };
+    const W = innerWidth, H = innerHeight, port = W / H < 1.05, B = document.body, c = (v, a, b) => Math.max(a, Math.min(b, v)); T.pa = finger || (port && W < 700); T.f = T.pa ? 15.5 : 0; B.classList.toggle('tum', T.pa); B.classList.toggle('vanster', T.pa && T.vanster); B.classList.toggle('lag', T.pa && !port); if (!T.pa) { B.classList.remove('trang', 'smal'); return; }
+    const m = T.m = port ? { zon: c(H * .215, 160, 192), fh: H < 700 ? 50 : 56, inst: c(H * .172, 100, 164), kort: c(H * .205, 134, 186), c1: W < 380 ? 82 : 90, c2: W < 380 ? 102 : 112 } : { zon: c(H * .46, 150, 184), fh: 50, inst: c(H * .29, 92, 150), kort: c(H * .4, 128, 200), c1: 80, c2: 102, spv: 104, spw: 150 };
+    // Låga skärmar: en liten telefon där webbläsarens fält tar plats
+    const trang = port && H < 600, smal = !port && W < 720; B.classList.toggle('trang', trang); B.classList.toggle('smal', smal); if (trang) Object.assign(m, { zon: 150, fh: 50, inst: 88, kort: 124 }); if (smal) Object.assign(m, { c1: 72, c2: 94, spv: 96, spw: 132 });
     m.eld = Math.min(m.c2, m.zon - 60); for (const k in m) B.style.setProperty('--' + k, Math.round(m[k]) + 'px');
   };
 

@@ -109,6 +109,11 @@
   }); addEventListener('keyup', e => { if (mode === 'kust') { sido.key(e, false); return; } const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (keys[k]) I[keys[k]] = 0; }); addEventListener('blur', () => { sido.slapp(); I.l = I.r = I.u = I.d = 0; });
   // Bakåtknappen i Android-appen: stänger det som är öppet, pausar eller backar. På startsidan lämnar man spelet.
   window.appBack = () => { if (mode === 'title') return false; if (mode === 'play' || mode === 'pause' || mode === 'kust' && sido.live()) { dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return true; } const b = ['helpx', 'kback', 'jback', 'vback', 'oback', 'kehem', 'jehem', 'home', 'keok', 'jeok', 'ogo'].map($).concat(...document.querySelectorAll('#vslut .alt')).find(q => q && q.offsetParent && !q.disabled); if (b) b.click(); return true; };
+  // På webbsidan: telefonens bakåtgest pausar eller stänger det som är öppet, i stället för att kasta ut en ur spelet
+  if (window.top === window && /^https?:$/.test(location.protocol) && location.host !== 'appassets.androidplatform.net') {
+    let lagd = false; const lagg = () => { if (!lagd && mode !== 'title') { lagd = true; history.pushState({ spel: 1 }, ''); } };
+    addEventListener('click', () => setTimeout(lagg, 0)); addEventListener('popstate', () => { lagd = false; if (window.appBack()) lagg(); });
+  }
   // Handkontroll
   let gp = []; function pad(dt) {
     let p = null; try { p = [...navigator.getGamepads()].find(Boolean); } catch (e) { } if (!p) return [0, 0]; const b = p.buttons.map(q => q.pressed), hit = i => b[i] && !gp[i], dz = v => Math.abs(v) < .18 ? 0 : v;

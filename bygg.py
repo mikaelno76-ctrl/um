@@ -2,9 +2,12 @@
 """Sätter ihop spelet av filerna i src/. Koden krymps inte, så den går att läsa även i det färdiga spelet.
 
   python3 bygg.py                 bygger app/src/main/assets/spel/index.html (allt ligger lokalt, inget internet behövs)
-  python3 bygg.py --webb fil.html bygger en webbversion där 3D-motorn och typsnitten hämtas från nätet
+  python3 bygg.py --sida mapp     bygger webbsidan: samma spel, plus ikon och förhandsbild för den som delar länken
+  python3 bygg.py --webb fil.html bygger en ensam fil där 3D-motorn och typsnitten hämtas från nätet
 """
-import glob, os, re, sys
+import glob, os, re, shutil, sys
+
+ADRESS = 'https://mikaelno76-ctrl.github.io/um/'
 
 ROT = os.path.dirname(os.path.abspath(__file__))
 las = lambda p: open(os.path.join(ROT, p), encoding='utf8').read()
@@ -22,3 +25,20 @@ else:
 ut_text = sida.replace('<!--SCRIPTS-->', kod)
 open(ut, 'w', encoding='utf8').write(ut_text)
 print(os.path.relpath(ut), len(ut_text), 'tecken')
+
+if '--sida' in sys.argv:
+    mapp = sys.argv[sys.argv.index('--sida') + 1]
+    shutil.copytree(os.path.dirname(ut), mapp, dirs_exist_ok=True)
+    shutil.copytree(os.path.join(ROT, 'webb'), mapp, dirs_exist_ok=True)
+    om = 'Smyg med en ubåt under språngskikten vid Gotland, eller led en hel styrka i skärgården. Svenskt marinspel i 3D, direkt i webbläsaren.'
+    huvud = f'''<meta name="description" content="{om}">
+<meta name="theme-color" content="#06211c">
+<link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Språngskiktet">
+<meta property="og:type" content="website"><meta property="og:locale" content="sv_SE"><meta property="og:title" content="Språngskiktet"><meta property="og:description" content="{om}"><meta property="og:url" content="{ADRESS}"><meta property="og:image" content="{ADRESS}delning.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+'''
+    ut_text, n = re.subn(r'<meta name="claude:search"[^>]*>\n', lambda m: huvud, ut_text)
+    assert n == 1, 'hittade inte platsen för webbsidans rader i src/page.html'
+    open(os.path.join(mapp, 'index.html'), 'w', encoding='utf8').write(ut_text)
+    open(os.path.join(mapp, '.nojekyll'), 'w').close()
+    print(os.path.join(mapp, 'index.html'))

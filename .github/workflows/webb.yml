@@ -1,0 +1,53 @@
+name: Webbsidan
+on:
+  push:
+    branches: [main, webbsida]
+    paths-ignore: ['**.md', 'bilder/**', 'experter/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: webb-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  # Går igenom alla banor i Safaris motor och i Chromes
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bygg.py --sida /tmp/webb/um && node test/reg.js | diff - test/reg-bas.txt
+      - run: pip install playwright && python3 -m playwright install --with-deps webkit chromium
+      - name: Safaris motor
+        run: python3 test/webbsida.py /tmp/webb webkit
+      - name: Chromes motor
+        if: always()
+        run: python3 test/webbsida.py /tmp/webb chromium
+
+  # Safari i en iPhone-simulator
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bygg.py --sida /tmp/webb/um
+      - run: python3 -m pip install --break-system-packages selenium pillow
+      - run: sudo safaridriver --enable
+      - name: Spela i Safari
+        run: |
+          (cd /tmp/webb && python3 -m http.server 8000 > /dev/null 2>&1 &)
+          python3 test/iphone.py http://localhost:8000/um/
+
+  # Lägger den färdiga sidan i grenen gh-pages, som GitHub visar som webbsida
+  lagg-upp:
+    needs: [prova, iphone]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bygg.py --sida /tmp/sida
+      - name: Lägg upp
+        run: |
+          cd /tmp/sida && git init -q -b gh-pages && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Webbsidan, byggd från ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
