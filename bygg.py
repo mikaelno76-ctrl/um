@@ -53,4 +53,11 @@ if '--sida' in sys.argv:
     assert n == 1, 'hittade inte platsen för webbsidans rader i src/page.html'
     open(os.path.join(mapp, 'index.html'), 'w', encoding='utf8').write(ut_text)
     open(os.path.join(mapp, '.nojekyll'), 'w').close()
+    # Utskrivna blad i taxin har en äldre QR-kod hit, till mappen där spelet låg förut. Skicka dem till framsidan.
+    gammal = os.path.join(mapp, 'app', 'src', 'main', 'assets', 'spel')
+    os.makedirs(gammal, exist_ok=True)
+    with open(os.path.join(gammal, 'index.html'), 'w', encoding='utf8') as f:
+        f.write('<!doctype html><html lang="sv"><meta charset="utf-8"><title>Språngskiktet</title>'
+                '<script>location.replace("/um/")</script><noscript><meta http-equiv="refresh" content="0;url=/um/"></noscript>'
+                '<p><a href="/um/">Till spelet</a></p>')
     print(os.path.join(mapp, 'index.html'))
