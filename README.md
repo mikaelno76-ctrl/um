@@ -10,10 +10,7 @@ Ett svenskt ubåts- och marinspel i 3D, ombyggt för mobilen. Fem banor: smyg en
 
 Till taxin finns en skylt med QR-kod att skriva ut i A6: [`bilder/qr-skylt.png`](bilder/qr-skylt.png).
 
-<details><summary>Slå på webbsidan (behövs bara en gång)</summary>
-
-Öppna [Settings → Pages](../../settings/pages). Välj **Deploy from a branch**, grenen **gh-pages** och mappen **/ (root)**, och tryck på **Save**. Efter en minut eller två finns sidan på adressen ovan. Sedan uppdateras den av sig själv.
-</details>
+Sidan visas från grenen `webbsida` (inställningen finns under [Settings → Pages](../../settings/pages)) och uppdateras av sig själv.
 
 ## Installera på en Android-telefon
 
