@@ -31,7 +31,17 @@ if '--sida' in sys.argv:
     shutil.copytree(os.path.dirname(ut), mapp, dirs_exist_ok=True)
     shutil.copytree(os.path.join(ROT, 'webb'), mapp, dirs_exist_ok=True)
     om = 'Smyg med en ubåt under språngskikten vid Gotland, eller led en hel styrka i skärgården. Svenskt marinspel i 3D, direkt i webbläsaren.'
-    huvud = f'''<meta name="description" content="{om}">
+    # Den som skannar QR-koden i taxin ska hamna i det korta spelet (repot ua), om det ligger på plats.
+    # Finns det inte där visas det här spelet som vanligt. Med ?lang sist i adressen visas alltid det här spelet.
+    vidare = '''<script>
+(function(){try{
+  if(/[?&]lang\\b/.test(location.search)||window.top!==window||!/^https?:$/.test(location.protocol))return;
+  var x=new XMLHttpRequest();x.open('HEAD','/ua/?'+Date.now(),false);x.send();
+  if(x.status>=200&&x.status<300)location.replace('/ua/');
+}catch(e){}})();
+</script>
+'''
+    huvud = vidare + f'''<meta name="description" content="{om}">
 <meta name="theme-color" content="#06211c">
 <link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Språngskiktet">

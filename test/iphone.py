@@ -28,7 +28,7 @@ class Server(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(s):
         if s.path.startswith('/bild?'): bild(s.path[6:]); return s.svar()
-        if s.path in ('/um/', '/um/index.html'):
+        if s.path.split('?')[0] in ('/um/', '/um/index.html'):
             print('Safari hämtar sidan', flush=True); hamtad.set(); return s.svar(open(rot + '/um/index.html', encoding='utf8').read().replace('</body>', '<script>' + BOT + '</script></body>').encode(), 'text/html; charset=utf-8')
         super().do_GET()
 
@@ -46,7 +46,7 @@ if not L: sys.exit('ingen iPhone-simulator finns')
 L.sort(key=lambda q: ([int(v) for v in re.findall(r'\d+', q[0].split('iOS')[1])], bool(re.fullmatch(r'iPhone \d+', q[1]['name'])))); ios, tele = L[-1]; print('telefon', tele['name'], ios.split('.')[-1], flush=True)
 t = time.time(); kor('xcrun', 'simctl', 'boot', tele['udid']); kor('xcrun', 'simctl', 'bootstatus', tele['udid'], '-b'); print(f'telefonen är i gång efter {time.time() - t:.0f} s', flush=True); time.sleep(15)
 for _ in range(4):
-    print('öppnar', kor('xcrun', 'simctl', 'openurl', tele['udid'], 'http://localhost:8000/um/', t=120), flush=True)
+    print('öppnar', kor('xcrun', 'simctl', 'openurl', tele['udid'], 'http://localhost:8000/um/?lang', t=120), flush=True)
     if hamtad.wait(150): klar.wait(840); break           # öppna aldrig om sidan medan den spelar
 time.sleep(1)
 if not klar.is_set(): fel.append('blev aldrig klar')

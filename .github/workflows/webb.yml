@@ -23,6 +23,11 @@ jobs:
       - name: Chromes motor
         if: always()
         run: python3 test/webbsida.py /tmp/webb chromium
+      # Får inte stoppa sidan: går det här fel visas det långa spelet som vanligt.
+      - name: Vidare till det korta spelet
+        if: always()
+        continue-on-error: true
+        run: python3 test/vidare.py /tmp/webb
 
   # Safari i en iPhone-simulator. Tar 20 minuter, så den körs bara i provgrenen eller när man startar den för hand.
   iphone:

@@ -13,6 +13,7 @@ class Tyst(http.server.SimpleHTTPRequestHandler):
 
 sv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Tyst, directory=rot)); threading.Thread(target=sv.serve_forever, daemon=True).start()
 BAS = f'http://127.0.0.1:{sv.server_port}/um/'
+SIDA = BAS + '?lang'  # med ?lang visas alltid det här spelet, också när det korta spelet finns bredvid
 CHROME = next((c for c in ('/usr/bin/google-chrome',) if os.path.exists(c)), None)
 
 
@@ -37,13 +38,13 @@ with sync_playwright() as p:
 
         def steg(n): J(f"(()=>{{for(let i=0;i<{n};i++)SPRANG.step(1/30)}})()")
         # Som en vanlig besökare, med spelets egen klocka
-        t = time.time(); pg.goto(BAS); pg.wait_for_function("window.SPRANG&&!document.getElementById('go').disabled", timeout=120000); kolla(True, f'laddad på {time.time() - t:.1f} s')
+        t = time.time(); pg.goto(SIDA); pg.wait_for_function("window.SPRANG&&!document.getElementById('go').disabled", timeout=120000); kolla(True, f'laddad på {time.time() - t:.1f} s')
         J('SPRANG.q(.4)'); kolla(J("document.body.classList.contains('tum')"), 'fingerläget är på'); r = J("(()=>{const r=document.getElementById('go').getBoundingClientRect();return [r.top,r.bottom,innerHeight]})()"); kolla(r[1] <= r[2], 'startknappen syns', [round(q) for q in r])
         kolla(J("Promise.all(['600 20px \"Barlow Condensed\"','900 20px \"Frank Ruhl Libre\"'].map(f=>document.fonts.load(f,'åäö'))).then(l=>l.every(q=>q.length))"), 'typsnitten finns')
         pg.tap('#go'); pg.wait_for_function('SPRANG.G.t>.15', timeout=60000); kolla(J("SPRANG.mode==='play'"), 'Lägg ut startar spelet och klockan går', round(J('SPRANG.G.t'), 2))
-        n = J('history.length'); pg.go_back(); pg.wait_for_timeout(500); kolla(J("SPRANG.mode") == 'pause' and pg.url == BAS, 'bakåtgesten pausar i stället för att lämna sidan'); pg.tap('#res'); pg.wait_for_timeout(300); kolla(J("SPRANG.mode") == 'play', 'Fortsätt'); print('ljud', J("(()=>{try{return SPRANG.audio&&SPRANG.audio.ctx?SPRANG.audio.ctx.state:'?'}catch(e){return ''+e}})()"))
+        n = J('history.length'); pg.go_back(); pg.wait_for_timeout(500); kolla(J("SPRANG.mode") == 'pause' and pg.url == SIDA, 'bakåtgesten pausar i stället för att lämna sidan'); pg.tap('#res'); pg.wait_for_timeout(300); kolla(J("SPRANG.mode") == 'play', 'Fortsätt'); print('ljud', J("(()=>{try{return SPRANG.audio&&SPRANG.audio.ctx?SPRANG.audio.ctx.state:'?'}catch(e){return ''+e}})()"))
         # Resten i provläge, där klockan drivs för hand
-        cx.add_init_script('window.SPRANG_TEST=1'); pg.goto('about:blank'); pg.goto(BAS); pg.wait_for_function("window.SPRANG&&!document.getElementById('go').disabled", timeout=120000); J('SPRANG.q(.6)'); bild('0-start')
+        cx.add_init_script('window.SPRANG_TEST=1'); pg.goto('about:blank'); pg.goto(SIDA); pg.wait_for_function("window.SPRANG&&!document.getElementById('go').disabled", timeout=120000); J('SPRANG.q(.6)'); bild('0-start')
         pg.tap('#go'); steg(40); bild('1-ubaten'); pg.tap('#sp3'); kolla(J('SPRANG.G.sub.order') == 3, 'fartskenan')
         J("(()=>{const z=document.getElementById('stick'),r=z.querySelector('.bas').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=(t,x)=>z.dispatchEvent(new PointerEvent(t,{pointerId:5,pointerType:'touch',bubbles:true,clientX:x,clientY:y}));s('pointerdown',x);s('pointermove',x+50);window.__j=SPRANG.I.jx;s('pointerup',x+50)})()"); kolla(J('__j') > .7 and J('SPRANG.I.jx') == 0, 'spaken')
         pg.tap('#ljudbox'); pg.wait_for_timeout(300); steg(6); kolla(J('SPRANG.hud.ljudBig'), 'ljudbilden blir stor'); bild('2-ljudbilden'); pg.tap('#ljudx'); pg.tap('#pause'); pg.wait_for_timeout(200); bild('3-paus'); print('inställningar', J("document.getElementById('installn').innerText.replace(/\\n/g,' ')")); pg.tap('#quit'); pg.wait_for_timeout(500)
