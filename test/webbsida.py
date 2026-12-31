@@ -40,7 +40,7 @@ with sync_playwright() as p:
         t = time.time(); pg.goto(BAS); pg.wait_for_function("window.SPRANG&&!document.getElementById('go').disabled", timeout=120000); kolla(True, f'laddad på {time.time() - t:.1f} s')
         J('SPRANG.q(.4)'); kolla(J("document.body.classList.contains('tum')"), 'fingerläget är på'); r = J("(()=>{const r=document.getElementById('go').getBoundingClientRect();return [r.top,r.bottom,innerHeight]})()"); kolla(r[1] <= r[2], 'startknappen syns', [round(q) for q in r])
         kolla(J("Promise.all(['600 20px \"Barlow Condensed\"','900 20px \"Frank Ruhl Libre\"'].map(f=>document.fonts.load(f,'åäö'))).then(l=>l.every(q=>q.length))"), 'typsnitten finns')
-        pg.tap('#go'); pg.wait_for_timeout(2500); kolla(J("SPRANG.mode==='play'&&SPRANG.G.t>.1"), 'Lägg ut startar spelet och klockan går', round(J('SPRANG.G.t'), 2))
+        pg.tap('#go'); pg.wait_for_function('SPRANG.G.t>.15', timeout=60000); kolla(J("SPRANG.mode==='play'"), 'Lägg ut startar spelet och klockan går', round(J('SPRANG.G.t'), 2))
         n = J('history.length'); pg.go_back(); pg.wait_for_timeout(500); kolla(J("SPRANG.mode") == 'pause' and pg.url == BAS, 'bakåtgesten pausar i stället för att lämna sidan'); pg.tap('#res'); pg.wait_for_timeout(300); kolla(J("SPRANG.mode") == 'play', 'Fortsätt'); print('ljud', J("(()=>{try{return SPRANG.audio&&SPRANG.audio.ctx?SPRANG.audio.ctx.state:'?'}catch(e){return ''+e}})()"))
         # Resten i provläge, där klockan drivs för hand
         cx.add_init_script('window.SPRANG_TEST=1'); pg.goto('about:blank'); pg.goto(BAS); pg.wait_for_function("window.SPRANG&&!document.getElementById('go').disabled", timeout=120000); J('SPRANG.q(.6)'); bild('0-start')

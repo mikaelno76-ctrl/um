@@ -16,22 +16,31 @@ def kolla(ok, vad, v=''):
     if not ok: fel.append(vad)
 
 
-o = Options(); o.set_capability('platformName', 'iOS'); o.set_capability('safari:useSimulator', True); o.set_capability('safari:deviceType', 'iPhone')
-for forsok in range(3):
-    try: d = webdriver.Safari(options=o); break
-    except Exception as e: print('försök', forsok, str(e)[:400], flush=True); time.sleep(20)
-else: sys.exit('Safari i simulatorn gick inte att starta')
-print({k: v for k, v in d.capabilities.items() if k in ('browserVersion', 'platformVersion', 'safari:deviceName', 'safari:deviceUDID', 'safari:platformVersion')}, flush=True)
-d.set_script_timeout(120); d.set_page_load_timeout(180)
-J = lambda s: d.execute_script('return ' + s)
-
-
 def bild(n):                                            # hela telefonens skärm, med Safaris egna fält
     r = subprocess.run(['xcrun', 'simctl', 'io', 'booted', 'screenshot', '/tmp/s.png'], capture_output=True, timeout=120)
     try:
         im = Image.open('/tmp/s.png').convert('RGB'); im.thumbnail((820, 820)); b = io.BytesIO(); im.save(b, 'JPEG', quality=74); t = base64.b64encode(b.getvalue()).decode()
         for i in range(0, len(t), 3000): print(f'@@iphone-{n}@{t[i:i + 3000]}')
     except Exception as e: print('ingen bild', n, e, r.stderr[-200:])
+
+
+# Simulatorn är seg första gången. Den startas och får öppna Safari en gång innan testet tar över.
+kor = lambda *a, t=600: subprocess.run(a, capture_output=True, timeout=t).stdout.decode('utf8', 'replace')
+import json
+L = [(k, e) for k, l in json.loads(kor('xcrun', 'simctl', 'list', 'devices', 'available', '-j'))['devices'].items() if 'iOS' in k for e in l if e['name'].startswith('iPhone')]
+L.sort(key=lambda q: ([int(v) for v in q[0].split('iOS-')[1].split('-')], 'SE' in q[1]['name'] or q[1]['name'].endswith('e'), 'Pro' not in q[1]['name']))
+if not L: sys.exit('ingen iPhone-simulator finns')
+ios, tele = L[-1]; print('telefon', tele['name'], ios.split('.')[-1], flush=True)
+kor('xcrun', 'simctl', 'boot', tele['udid']); print(kor('xcrun', 'simctl', 'bootstatus', tele['udid'], '-b')[-200:], flush=True); kor('open', '-a', 'Simulator'); time.sleep(25)
+kor('xcrun', 'simctl', 'openurl', tele['udid'], BAS); time.sleep(45); bild('00-vanlig-safari')
+o = Options(); o.set_capability('safari:deviceUDID', tele['udid']); o.set_capability('platformName', 'iOS'); o.set_capability('safari:useSimulator', True); o.set_capability('safari:deviceType', 'iPhone')
+for forsok in range(5):
+    try: d = webdriver.Safari(options=o); break
+    except Exception as e: print('försök', forsok, str(e)[:400], flush=True); time.sleep(30)
+else: sys.exit('Safari i simulatorn gick inte att starta')
+print({k: v for k, v in d.capabilities.items() if k in ('browserVersion', 'platformVersion', 'safari:deviceName', 'safari:deviceUDID', 'safari:platformVersion')}, flush=True)
+d.set_script_timeout(120); d.set_page_load_timeout(180)
+J = lambda s: d.execute_script('return ' + s)
 
 
 def vanta(kod, sek, vad):
