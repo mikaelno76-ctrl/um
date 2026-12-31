@@ -103,7 +103,7 @@ def prov():
     print('skärm', sida.js("['--st','--sr','--sb','--sl'].map(k=>document.documentElement.style.getPropertyValue(k)).join()+' '+innerWidth+'x'+innerHeight+' '+document.body.className+' '+navigator.userAgent"))
     kolla(sida.js("document.body.classList.contains('tum')"), 'fingerläget är på'); kolla(sida.js("parseFloat(document.documentElement.style.getPropertyValue('--st'))>0"), 'spelet vet var kamerahålet är')
     kolla(sida.js("typeof navigator.vibrate==='function'"), 'vibration finns')
-    kolla(tryck('#go'), 'Lägg ut går att trycka'); kolla(sida.js('SPRANG.mode') == 'play', 'Gotland startar'); steg(40); bild('2-ubaten')
+    kolla(tryck('#go'), 'Lägg ut går att trycka'); kolla(sida.js('SPRANG.mode') == 'play', 'Gotland startar'); steg(40); bild('2-ubaten'); kolla(sida.js("(()=>{const h=i=>document.getElementById(i).getBoundingClientRect().height;return h('kt1')>40&&Math.abs(h('kt1')-h('kt2'))<2})()"), 'torpedvalet har två lika stora halvor')
     kolla(tryck('#sp3') and sida.js('SPRANG.G.sub.order') == 3, 'fartskenan: tryck'); a, b = plats('#sp3'), plats('#sp0'); dra(a[0], a[1], b[0], b[1], 700); time.sleep(1); kolla(sida.js('SPRANG.G.sub.order') == 0, 'fartskenan: dra till Stopp'); tryck('#sp1')
     sida.js("window.__m=0;window.__t=setInterval(()=>{__m=Math.max(__m,Math.abs(SPRANG.I.jx))},20)"); s = plats('#stick .bas'); dra(s[0], s[1], s[0] + 100, s[1], 900); time.sleep(1); kolla(sida.js('__m') > .7, f"spaken svänger: {sida.js('__m')}"); kolla(sida.js('SPRANG.I.jx') == 0, 'spaken går tillbaka')
     tryck('#ljudbox'); steg(4); bild('3-ljudbilden'); kolla(sida.js('SPRANG.hud.ljudBig'), 'ljudbilden öppnas'); q = plats('#ljud'); dra(q[0], q[6] + q[8] * .3, q[0], q[6] + q[8] * 60 / 256, 800); time.sleep(1); d = sida.js('SPRANG.G.sub.dOrder'); kolla(abs(d - 60) < 8, f'djupet valt i bilden: {d:.0f} m')
@@ -114,7 +114,7 @@ def prov():
         sida.js(f"document.querySelector('#lvl button:nth-child({nr})').scrollIntoView({{block:'center'}})"); time.sleep(1); tryck(f'#lvl button:nth-child({nr})'); vanta("!document.getElementById('go').disabled", 90, namn + ' laddad'); tryck('#go')
         if vag: vanta(f"!document.querySelector('{vag}').disabled", 150, namn + ' byggd'); tryck(vag); steg(30)
         else:
-            tryck('#owrite'); time.sleep(3); print('tangentbord', sida.js("document.documentElement.style.getPropertyValue('--kb')")); kolla(sida.js("(()=>{const b=document.getElementById('otext').getBoundingClientRect(),k=parseFloat(document.documentElement.style.getPropertyValue('--kb'))||0;return b.top>=0&&b.top<innerHeight-k-60})()"), 'orderrutan syns ovanför tangentbordet')
+            tryck('#owrite'); time.sleep(3); print('tangentbord', sida.js("document.documentElement.style.getPropertyValue('--kb')")); kolla(sida.js("(()=>{const b=document.getElementById('otext').getBoundingClientRect(),k=parseFloat(document.documentElement.style.getPropertyValue('--kb'))||0;return b.top>=0&&b.bottom<innerHeight-k-60})()"), 'hela skrivrutan syns ovanför tangentbordet')
         bild(f'{nr + 4}-{namn}')
         if not vag: bak()
         for _ in range(4):

@@ -361,7 +361,7 @@ body.tum{--bas:calc(10px + var(--sb,env(safe-area-inset-bottom,0px)));--vk:calc(
 /* Högertummen: en stor avtryckare och tre rejäla knappar */
 .tum #act,.tum #jvap{left:auto;right:var(--hk);bottom:var(--bas);width:auto;max-width:none;height:var(--zon);display:grid;grid-template-columns:var(--c1) var(--c2);grid-template-rows:52px minmax(0,1fr);gap:8px}
 .tum #act>button,.tum #jvap>.kn{height:auto;min-height:0;border-radius:var(--rad);font-size:19px;background:rgba(4,24,20,.74)}.tum #act>.on{background:var(--ink)}
-.tum #scope{grid-area:1/1}.tum #decoy{grid-area:1/2}.tum #kind{grid-area:2/1;display:grid;grid-template-rows:1fr 1fr;padding:0;overflow:hidden}.tum #kind span{display:grid!important;place-items:center;color:var(--dim)}.tum #kind .vald{background:var(--ink);color:#0a1a16}.tum #kind .slut{opacity:.5}
+.tum #scope{grid-area:1/1}.tum #decoy{grid-area:1/2}.tum #kind{grid-area:2/1;position:relative;padding:0;overflow:hidden}.tum #kind span{display:grid!important;place-items:center;color:var(--dim);position:absolute;left:0;right:0;top:0;height:50%}.tum #kind #kt2{top:50%}.tum #kind .vald{background:var(--ink);color:#0a1a16}.tum #kind .slut{opacity:.5}
 .tum #act>#fire,.tum #jrob{grid-area:2/2;width:var(--eld);height:var(--eld);margin:0;place-self:end center;background:conic-gradient(var(--ring,#a9bfb4) calc(var(--p,0)*360deg),rgba(223,238,228,.2) 0);border-radius:50%}.tum #fire span,.tum #jrob span{font-size:27px}.tum #fire small,.tum #jrob small{font-size:17px}
 
 /* Ubåten */
@@ -399,7 +399,7 @@ body.tum{--bas:calc(10px + var(--sb,env(safe-area-inset-bottom,0px)));--vk:calc(
 .tum .val4{gap:8px}.tum .val4 .kn{min-height:64px;font-size:19px}.tum .enhet{padding:12px 13px;margin-bottom:8px}.tum .enhet span,.tum .enhet i{font-size:17px}.tum #vfragor{gap:8px}.tum #vfragor .kn{min-height:54px;font-size:19px}.tum #vlagg{height:56px}.lag #vlagg{height:50px}.tum #vfrit{height:54px;font-size:19px}.tum #vtid{padding-bottom:0}.tum #vtid .go,.tum #helpx{position:sticky;bottom:calc(12px + var(--sb,env(safe-area-inset-bottom,0px)));z-index:2;flex:none;box-shadow:0 6px 26px #000c}.tum #vtid .go{width:min(100%,560px);margin-bottom:calc(12px + var(--sb,env(safe-area-inset-bottom,0px)))}.tum #helpx{width:100%;bottom:-8px}.tum .grepp{height:34px}.tum .grepp::after{top:13px;width:60px;height:5px}
 .tum .blad header small{font-size:16px}.tum .blad header p,.tum .blad figcaption{font-size:17px}
 
-html.kb .scr{padding-bottom:calc(var(--kb,0px) + 20px)!important}html.kb #vtel{padding-bottom:calc(var(--kb,0px) + 10px)!important}html.kb #ofoot,html.kb #vlagg{display:none}html.kb .tum #brief:has(#otext:focus) .row:has(#osend){position:fixed;left:0;right:0;bottom:var(--kb,0px);margin:0!important;padding:8px 14px;background:#06211c;z-index:3}html.kb .tum #osend{flex:1}html.kb .tum #otext{max-height:34vh;overflow-y:auto}
+html.kb .scr{padding-bottom:calc(var(--kb,0px) + 20px)!important}html.kb #vtel{padding-bottom:calc(var(--kb,0px) + 10px)!important}html.kb #ofoot,html.kb #vlagg{display:none}html.kb .tum #brief:has(#otext:focus) .row:has(#osend){position:fixed;left:0;right:0;bottom:var(--kb,0px);margin:0!important;padding:8px 14px;background:#06211c;z-index:3}html.kb .tum #osend{flex:1}html.kb .tum #otext{max-height:34vh;overflow-y:auto;scroll-margin-top:calc(14px + var(--st,env(safe-area-inset-top,0px)))}
 
 /* Meny, genomgångar och resultat */
 .tum .scr p{font-size:20px}.tum #seat{font-size:18px!important}.tum #lvl small,.tum #sea small{font-size:17px}.tum #lvl button{padding:8px 10px}.tum #sea button{min-height:60px}

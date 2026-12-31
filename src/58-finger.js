@@ -51,6 +51,9 @@ const TUM = (() => {
   /* När telefonens tangentbord är uppe ska skrivrutan och skicka-knappen synas ovanför det. I appen räknar Android ut höjden. */
   if (window.visualViewport && location.host !== 'appassets.androidplatform.net') visualViewport.addEventListener('resize', () => { const k = Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop), R = document.documentElement; R.classList.toggle('kb', T.pa && k > 120); R.style.setProperty('--kb', (k > 120 ? k : 0) + 'px'); });
 
+  // … och rutan man skriver i flyttas upp så att hela syns
+  new MutationObserver(() => { const a = document.activeElement; if (document.documentElement.classList.contains('kb') && a && a.id === 'otext') setTimeout(() => a.scrollIntoView({ block: 'start' }), 80); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
   /* Inställningarna i pausmenyn */
   T.helskarm = () => location.host !== 'appassets.androidplatform.net' && !!(document.fullscreenEnabled && document.documentElement.requestFullscreen); const helt = () => !!document.fullscreenElement;
   T.vaxlaHel = () => { try { const p = helt() ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
