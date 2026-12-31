@@ -430,7 +430,7 @@ html.kb .scr{padding-bottom:calc(var(--kb,0px) + 20px)!important}html.kb #vtel{p
 
 /* Låg skärm: en liten telefon där webbläsarens egna fält tar plats. Djupmätaren får gå ner bredvid instrumenten. */
 .trang.port #tape{top:calc(100px + var(--upp));height:calc(100% - 100px - var(--upp) - var(--skena) - var(--fh) - 8px)}.trang.port #chartbox:not(.big){left:calc(98px + var(--sl,env(safe-area-inset-left,0px)));width:92px}.trang.port #ljudbox:not(.big){left:calc(198px + var(--sl,env(safe-area-inset-left,0px)))}.trang #bart:not(:has(.skada)){display:none}
-.trang #jban{top:calc(76px + var(--upp))}.trang.port #extra{top:calc(136px + var(--upp));bottom:auto}.trang #log p,.trang #klog p,.trang #jlog p{font-size:18px;line-height:1.2}
+.trang .skop #ljudbox:not(.big),.trang .skop #chartbox:not(.big){visibility:hidden}.trang #jban{top:calc(76px + var(--upp))}.trang.port #extra{top:calc(136px + var(--upp));bottom:auto}.trang #log p,.trang #klog p,.trang #jlog p{font-size:18px;line-height:1.2}
 
 /* Vänsterhänt: spak till höger, avtryckare till vänster */
 .vanster.port #stick,.vanster.port #kratt,.vanster.port #jratt{left:auto;right:0;width:calc(100% - var(--c1) - var(--c2) - 26px - var(--sl,env(safe-area-inset-left,0px)))}.vanster #act,.vanster #jvap{right:auto;left:var(--vk);grid-template-columns:var(--c2) var(--c1)}.vanster #scope{grid-area:1/2}.vanster #decoy{grid-area:1/1}.vanster #kind{grid-area:2/2}.vanster #act>#fire,.vanster #jrob{grid-area:2/1}.vanster #jvap #jkan{grid-area:2/2}

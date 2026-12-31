@@ -3,7 +3,7 @@
 import base64, functools, http.server, io, json, os, re, subprocess, sys, threading, time
 from PIL import Image
 
-rot, klar, fel = sys.argv[1], threading.Event(), []
+rot, klar, hamtad, fel = sys.argv[1], threading.Event(), threading.Event(), []
 BOT = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'iphone-bot.js'), encoding='utf8').read()
 
 
@@ -29,7 +29,7 @@ class Server(http.server.SimpleHTTPRequestHandler):
     def do_GET(s):
         if s.path.startswith('/bild?'): bild(s.path[6:]); return s.svar()
         if s.path in ('/um/', '/um/index.html'):
-            print('Safari hämtar sidan', flush=True); return s.svar(open(rot + '/um/index.html', encoding='utf8').read().replace('</body>', '<script>' + BOT + '</script></body>').encode(), 'text/html; charset=utf-8')
+            print('Safari hämtar sidan', flush=True); hamtad.set(); return s.svar(open(rot + '/um/index.html', encoding='utf8').read().replace('</body>', '<script>' + BOT + '</script></body>').encode(), 'text/html; charset=utf-8')
         super().do_GET()
 
     def do_POST(s):
@@ -47,8 +47,7 @@ L.sort(key=lambda q: ([int(v) for v in re.findall(r'\d+', q[0].split('iOS')[1])]
 t = time.time(); kor('xcrun', 'simctl', 'boot', tele['udid']); kor('xcrun', 'simctl', 'bootstatus', tele['udid'], '-b'); print(f'telefonen är i gång efter {time.time() - t:.0f} s', flush=True); time.sleep(15)
 for _ in range(4):
     print('öppnar', kor('xcrun', 'simctl', 'openurl', tele['udid'], 'http://localhost:8000/um/', t=120), flush=True)
-    if klar.wait(240): break
-    bild('vantar')
+    if hamtad.wait(150): klar.wait(840); break           # öppna aldrig om sidan medan den spelar
 time.sleep(1)
 if not klar.is_set(): fel.append('blev aldrig klar')
 print('SLUT', fel or 'inga fel'); sys.exit(1 if fel else 0)

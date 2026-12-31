@@ -4,6 +4,17 @@ Ett svenskt ubåts- och marinspel i 3D, ombyggt för mobilen. Fem banor: smyg en
 
 ![Före och efter mobilombyggnaden](bilder/fore-och-efter.jpg)
 
+## Spela direkt i webbläsaren
+
+**[mikaelno76-ctrl.github.io/um](https://mikaelno76-ctrl.github.io/um/)** fungerar i iPhone, Android och datorn. Inget att installera, inget konto och inget som sparas om den som spelar, utom framstegen i den egna telefonen.
+
+Till taxin finns en skylt med QR-kod att skriva ut i A6: [`bilder/qr-skylt.png`](bilder/qr-skylt.png).
+
+<details><summary>Slå på webbsidan (behövs bara en gång)</summary>
+
+Öppna [Settings → Pages](../../settings/pages). Välj **Deploy from a branch**, grenen **gh-pages** och mappen **/ (root)**, och tryck på **Save**. Efter en minut eller två finns sidan på adressen ovan. Sedan uppdateras den av sig själv.
+</details>
+
 ## Installera på en Android-telefon
 
 1. Öppna den här länken på telefonen: **[Ladda ner Sprangskiktet.apk](../../releases/download/senaste/Sprangskiktet.apk)**
@@ -22,7 +33,7 @@ Spelet fungerar helt utan internet, och nya versioner kan installeras ovanpå de
 
 ## AI:n finns bara i Claude
 
-I appen tolkas order till korvetter och kustjägare av en enklare tolk som letar efter nyckelord, och tidningen och telefonsamtalen är färdigskrivna. Spelar man inne i Claude är det AI:n som tolkar order, svarar i telefon och skriver tidningen.
+På webbsidan och i appen tolkas order till korvetter och kustjägare av en enklare tolk som letar efter nyckelord, och tidningen och telefonsamtalen är färdigskrivna. Spelar man inne i Claude är det AI:n som tolkar order, svarar i telefon och skriver tidningen.
 
 ## Mobilexperten
 
@@ -37,11 +48,12 @@ I appen tolkas order till korvetter och kustjägare av en enklare tolk som letar
 | `bygg.py` | Sätter ihop källkoden till det färdiga spelet |
 | `app/` | Android-appen. Det färdiga spelet ligger i `app/src/main/assets/spel/` |
 | `experter/` | Mobilexperten och hennes rapport |
-| `test/` | Mätning av knappar och text, fingerprov och provkörningen i Android |
+| `webb/` | Ikoner och förhandsbild till webbsidan |
+| `test/` | Mätning av knappar och text, fingerprov och provkörningarna i Android, Safari och Chrome |
 
 ## Bygga själv
 
-**GitHub:** varje ändring på `main` bygger en ny APK, provkör den i en Android-emulator och lägger den på länken ovan.
+**GitHub:** varje ändring på `main` bygger en ny APK och en ny webbsida, provkör dem och lägger upp dem på länkarna ovan.
 
 **Android Studio:** kör `python3 bygg.py`, öppna mappen och tryck på ▶.
 

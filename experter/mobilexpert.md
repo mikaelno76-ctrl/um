@@ -28,7 +28,7 @@ Hennes viktigaste mening: **en mobilversion är inte en liten datorversion.** Ma
 | Avstånd till skärmens nederkant | Minst 10, plus telefonens egen säkra yta |
 | Sista och viktigaste knappen på en sida | Alltid synlig utan att man bläddrar |
 
-Skärmar som alltid ska provas: **360 × 640**, **412 × 820**, **740 × 360** och **915 × 412**.
+Skärmar som alltid ska provas: **360 × 640**, **412 × 820**, **740 × 360** och **915 × 412**. Ska spelet ligga på en webbsida, prova också **375 × 553** och **667 × 331**. Så lite blir kvar på en liten iPhone när webbläsarens egna fält har tagit sitt.
 
 ## Reglagen
 
@@ -61,6 +61,7 @@ Skärmar som alltid ska provas: **360 × 640**, **412 × 820**, **740 × 360** o
 - **Dragningen som tappas** när fingret lämnar reglaget. Använd `setPointerCapture`.
 - **Skärmen slocknar** när man ligger stilla och väntar. Be om `wakeLock`.
 - **Samtal och aviseringar.** Pausa spelet direkt när det hamnar i bakgrunden.
+- **Bakåtgesten.** På en webbsida kastar den ut spelaren mitt i spelet. Låt den pausa i stället.
 - **Skärmhålet.** Lägg aldrig knappar under kameran. Använd `env(safe-area-inset-*)`.
 - **Tangentbordet** täcker halva skärmen. Fält och skicka-knapp måste synas ovanför det.
 

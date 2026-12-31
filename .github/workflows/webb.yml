@@ -24,8 +24,9 @@ jobs:
         if: always()
         run: python3 test/webbsida.py /tmp/webb chromium
 
-  # Safari i en iPhone-simulator
+  # Safari i en iPhone-simulator. Tar 20 minuter, så den körs bara i provgrenen eller när man startar den för hand.
   iphone:
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/webbsida'
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
@@ -37,7 +38,7 @@ jobs:
 
   # Lägger den färdiga sidan i grenen gh-pages, som GitHub visar som webbsida
   lagg-upp:
-    needs: [prova, iphone]
+    needs: prova
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

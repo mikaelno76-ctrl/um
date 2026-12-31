@@ -48,13 +48,17 @@ Samma knapp räknas en gång för varje skärm den syns på. Fartskenan räknas 
 
 **Dessutom:** kort vibration vid tryck, träffar och sonarljud på nära håll, och skärmen slocknar inte medan man ligger tyst.
 
+## Tillägg: webbsidan
+
+I en webbläsare tar adressfältet plats, så på en liten iPhone blir bara 375 × 553 kvar. Där går djupmätaren ner bredvid instrumenten, och sjökort och ljudbild viker undan när man tittar i periskopet. På bredden får soldatraden och fartskenan mer plats. Bakåtgesten pausar i stället för att lämna spelet.
+
 ## Det som inte ändrades
 
 Reglerna, svårigheten och stämningen. Provet `test/reg.js` spelar igenom Gotland och ger exakt samma resultat som före ombyggnaden. Datorversionen med mus och tangentbord ser ut som förut, men har också fått den stora ljudbilden och pausmenyns inställningar.
 
 ## Inte provat
 
-- **En riktig telefon.** Allt är provat i Chrome med simulerade fingrar, även två samtidigt, och appen i en Android-emulator.
-- iPhone, hur ljudet låter och hur mjukt spelet flyter på en äldre mobil.
+- **En riktig telefon.** Allt är provat i Chrome med simulerade fingrar, även två samtidigt. Appen är provad i en Android-emulator och webbsidan i Safari i en iPhone-simulator.
+- Hur ljudet låter och hur mjukt spelet flyter på en äldre mobil.
 - Hur vibrationerna känns.
 - På den allra minsta skärmen, 360 × 640, är det fortfarande trångt mellan kompassen och instrumenten när mycket händer på en gång.
