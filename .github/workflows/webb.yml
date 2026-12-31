@@ -27,16 +27,13 @@ jobs:
   # Safari i en iPhone-simulator
   iphone:
     runs-on: macos-latest
-    timeout-minutes: 35
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: python3 bygg.py --sida /tmp/webb/um
-      - run: python3 -m pip install --break-system-packages selenium pillow
-      - run: sudo safaridriver --enable
+      - run: python3 -m pip install --break-system-packages pillow
       - name: Spela i Safari
-        run: |
-          (cd /tmp/webb && python3 -m http.server 8000 > /dev/null 2>&1 &)
-          python3 test/iphone.py http://localhost:8000/um/
+        run: python3 test/iphone.py /tmp/webb
 
   # Lägger den färdiga sidan i grenen gh-pages, som GitHub visar som webbsida
   lagg-upp:
